@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio de caso Catalina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: cercana y clara, como el resto del aplicativo Ruta de Empleabilidad
+   IDEA: una ficha de estudio de caso que se lee por bloques y luego se resuelve pregunta a pregunta
+   PICTURE: Catalina ilustrada junto al reto de liderazgo; íconos sencillos para las señales del equipo
+   COLOUR and TYPE: estilo de la Ruta (Mulish, gris #ebebeb, tarjetas blancas, rojo Univalle #d0202e)
+   LAYOUT: una sola columna tipo app, pensada para incrustarse en Genially */
+:root{
+  --bg:#ebebeb; --surface:#ffffff; --surface-2:#f3f1ee; --line:rgba(44,38,32,.16);
+  --fg:#2c2620; --muted:#6b6155; --accent:#d0202e; --accent-dark:#a8141f; --accent-ink:#ffffff; --accent-soft:#f6dfe0;
+  --ok:#1f7a4a; --ok-soft:#e3f2e9; --mid:#d97706; --navy:#1f2a44; --navy-ink:#ffffff; --sun:#f5b82e;
+  --f:"Mulish", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --surface:#1b222b; --surface-2:#242d38; --line:#33404e;
+  --fg:#e8edf2; --muted:#9aa7b5; --accent:#f07a82; --accent-dark:#e0606a; --accent-ink:#1a0d0f; --accent-soft:#3a2026;
+  --ok:#6fd39d; --ok-soft:#173126; --mid:#f5a524; --navy:#26344f; --navy-ink:#ffffff; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --surface:#1b222b; --surface-2:#242d38; --line:#33404e;
+  --fg:#e8edf2; --muted:#9aa7b5; --accent:#f07a82; --accent-dark:#e0606a; --accent-ink:#1a0d0f; --accent-soft:#3a2026;
+  --ok:#6fd39d; --ok-soft:#173126; --mid:#f5a524; --navy:#26344f; --navy-ink:#ffffff; color-scheme:dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f);overflow-x:clip;padding:20px max(16px,4vw) 40px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:1.75rem;font-weight:700}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,4vw,28px);display:flex;flex-direction:column;gap:16px}
+button{font:inherit}
+.btn{border:1px solid var(--accent);border-radius:999px;padding:11px 22px;min-height:44px;font-weight:700;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn:hover:not(:disabled){background:var(--accent-dark);border-color:var(--accent-dark)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover:not(:disabled){background:var(--accent-soft)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.end{justify-content:flex-end}
+.between{justify-content:space-between}
+
+/* caso */
+.tag{display:inline-block;align-self:flex-start;border-radius:999px;padding:4px 14px;font-weight:800;font-size:.9rem;background:var(--accent);color:var(--accent-ink)}
+.tag.navy{background:var(--navy);color:var(--navy-ink)}
+.tag.sun{background:var(--sun);color:#2c2620}
+.co{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center}
+.co .name{font-size:1.35rem;font-weight:800;line-height:1.15;color:var(--navy)}
+:root[data-theme="dark"] .co .name{color:#c9d6ee}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .co .name{color:#c9d6ee}}
+.co .name span{display:block;font-size:.875rem;font-weight:600;color:var(--muted)}
+.co svg{width:100%;height:auto}
+.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.signals li{display:flex;gap:10px;align-items:center;background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:.95rem;font-weight:600;line-height:1.3}
+.ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center}
+.ic svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.reto{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:start}
+.reto .fig svg{width:100%;height:auto;display:block}
+.reto p+p{margin-top:12px}
+mark{background:none;color:var(--accent);font-weight:800}
+.conseq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.conseq div{background:var(--surface-2);border-radius:10px;padding:12px 8px;text-align:center;font-size:.9rem;font-weight:600;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:8px}
+.desafio{background:var(--navy);color:var(--navy-ink);border-color:transparent}
+.desafio p{font-size:1.1rem;line-height:1.45}
+.desafio b{color:var(--sun)}
+@media (max-width:560px){
+  .co{grid-template-columns:minmax(0,1fr)}
+  .co svg{max-width:220px}
+  .reto{grid-template-columns:minmax(0,1fr)}
+  .reto .fig{max-width:170px;margin:0 auto}
+  .conseq{grid-template-columns:minmax(0,1fr)}
+  .conseq div{flex-direction:row;text-align:left;padding:10px 12px}
+}
+
+/* preguntas */
+.prog{display:flex;flex-direction:column;gap:8px}
+.prog .track{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+.prog .fill{height:100%;background:var(--accent);border-radius:4px;transition:width .3s ease}
+.prog span{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ctx{background:var(--surface-2);border-radius:10px;padding:12px 14px}
+.stmt{font-size:1.35rem;font-weight:700;line-height:1.3}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.opt{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.opt .n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;border:2px solid var(--accent);color:var(--accent);background:var(--surface)}
+.opt span:last-child{padding-top:4px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .n{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--accent);background:var(--accent-soft)}
+.opt.wrong .n{background:var(--accent);color:var(--accent-ink)}
+.opt.dim{opacity:.55}
+.fb{border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.fb.right{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.fb.wrong{background:var(--accent-soft);border-left:4px solid var(--accent)}
+.fb strong{font-size:1.05rem}
+.fb.right strong{color:var(--ok)}.fb.wrong strong{color:var(--accent)}
+details summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:32px}
+details .inner{padding-top:8px;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+
+/* resultado */
+.score{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.big{font-size:2.6rem;line-height:1;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.big.hi{color:var(--ok)}.big.mid{color:var(--mid)}.big.lo{color:var(--accent)}
+.sum{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sum li{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:.95rem}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
+.dot.right{background:var(--ok)}.dot.wrong{background:var(--accent)}
+.rule{border-radius:10px;background:var(--surface-2);padding:12px 14px}
+@media (prefers-reduced-motion:no-preference){.panel{animation:in .25s ease-out}@keyframes in{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:reduce){.prog .fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <span class="eyebrow">Liderazgo · Un liderazgo que inspira</span>
+    <h1>Estudio de caso: el reto de Catalina</h1>
+  </header>
+  <main id="view" aria-live="polite" style="display:flex;flex-direction:column;gap:18px"></main>
+</div>
+
+<template id="caso">
+  <section class="panel">
+    <span class="tag navy">La empresa</span>
+    <div class="co">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="name">Syntaxis Global Solutions<span>Consultora en transformación digital</span></div>
+        <p>En los últimos años, Syntaxis ha vivido un crecimiento acelerado: abrió oficinas en otros países, sumó clientes internacionales y multiplicó sus proyectos. El negocio va muy bien, pero el ritmo de trabajo se ha vuelto cada vez más intenso.</p>
+      </div>
+      <svg viewBox="0 0 170 130" aria-hidden="true">
+        <circle cx="62" cy="62" r="46" fill="#cfe0f5"/>
+        <path d="M30 44c14 6 18-6 30 0s10 18 22 14 14-12 24-6M24 74c12-4 20 6 32 2s18-12 30-6 14 12 26 8" stroke="#7aa3d6" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <rect x="70" y="96" width="16" height="22" rx="2" fill="#9db4cf"/>
+        <rect x="92" y="84" width="16" height="34" rx="2" fill="#7c97b8"/>
+        <rect x="114" y="68" width="16" height="50" rx="2" fill="#4f6d92"/>
+        <rect x="136" y="48" width="16" height="70" rx="2" fill="#1f2a44"/>
+        <path d="M58 104 Q100 92 150 26" stroke="#d0202e" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M138 24 L156 18 L152 38 Z" fill="#d0202e"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="panel">
+    <span class="tag">Situación del equipo</span>
+    <p>El equipo de <b>Estrategia y Soluciones</b>, conformado por 18 personas, carga con buena parte de los nuevos proyectos. Hoy muestra señales claras de desgaste laboral:</p>
+    <ul class="signals">
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-4 12.7V20h8v-4.3A7 7 0 0 0 12 3z"/><path d="M9 10c1-1.5 2-1.5 3 0s2 1.5 3 0"/></svg></span>Incapacidades por ansiedad y fatiga</li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg></span>Renuncias</li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg></span>Errores de coordinación</li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><path d="m3 8 9-4 9 4-9 4z"/><path d="m3 12 9 4 9-4M3 16l9 4 9-4"/></svg></span>Sobrecarga de tareas</li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17v.5"/></svg></span>Falta de claridad en las prioridades</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <span class="tag" style="background:#5b3f9e;color:#fff">El reto de liderazgo</span>
+    <div class="reto">
+      <div class="fig">
+        <svg viewBox="0 0 180 200" role="img" aria-label="Ilustración de Catalina, pensativa y preocupada">
+          <circle cx="90" cy="96" r="84" fill="#f3e6f0"/>
+          <path d="M44 86c-6-46 20-64 46-64s54 16 46 64c-2 18 4 34 10 44H34c6-10 12-26 10-44z" fill="#5a3a2c"/>
+          <path d="M30 200c0-46 24-66 60-66s60 20 60 66z" fill="#d0202e"/>
+          <path d="M74 136l16 30 16-30z" fill="#ffffff"/>
+          <path d="M60 140l30 40-8-44zM120 140l-30 40 8-44z" fill="#a8141f"/>
+          <rect x="80" y="112" width="20" height="26" rx="8" fill="#e9b893"/>
+          <ellipse cx="90" cy="84" rx="32" ry="38" fill="#f0c4a0"/>
+          <path d="M58 76c4-26 22-36 40-34 16 2 26 14 26 30-14-2-30-10-38-22-6 12-16 22-28 26z" fill="#5a3a2c"/>
+          <path d="M72 80q6-4 12 0M96 80q6-4 12 0" stroke="#3b2a22" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M70 72l12 2M110 72l-12 2" stroke="#3b2a22" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M82 104q8-5 16 0" stroke="#a5534a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M68 200c0-30 4-48 14-58 6-6 14-8 18-4 6 6 0 18-8 24-6 4-8 20-8 38z" fill="#b51a26"/>
+          <ellipse cx="96" cy="118" rx="12" ry="9" fill="#f0c4a0"/>
+          <rect x="132" y="22" width="30" height="16" rx="3" fill="none" stroke="#2c2620" stroke-width="2.5"/>
+          <rect x="162" y="27" width="4" height="6" rx="1" fill="#2c2620"/>
+          <rect x="135" y="25" width="7" height="10" fill="#d0202e"/>
+          <path d="M18 34c10-14 26-6 18 4s-20 2-10-8 24-4 18 8" stroke="#2c2620" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <p><b>Catalina</b> es la líder del equipo. Con la expansión, asumió tantas responsabilidades que <mark>redujo el acompañamiento</mark> a su equipo: ya casi no hay reuniones de seguimiento, las prioridades cambian sin explicación y las personas trabajan cada una por su lado.</p>
+        <p>La falta de comunicación, orientación y retroalimentación ha afectado la <mark>cohesión del grupo</mark>. Y también ha tenido consecuencias en ella:</p>
+      </div>
+    </div>
+    <div class="conseq">
+      <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M5 10v4" stroke-width="3"/></svg></span>Señales de agotamiento</div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 8 4 4 3-3 5 6"/><path d="M15 15h4v-4"/></svg></span>Menor disponibilidad</div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 16q4-3 8 0M8 9l2 1M16 9l-2 1"/></svg></span>Poca tolerancia al error</div>
+    </div>
+  </section>
+
+  <section class="panel desafio">
+    <span class="tag sun">¿Cuál es el desafío?</span>
+    <p>Encontrar estrategias que permitan cuidar el <b>bienestar del equipo</b>, fortalecer el <b>liderazgo de Catalina</b> y recuperar el <b>equilibrio</b> en el trabajo.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Ahora te toca a ti</h2>
+    <p>Responde cuatro preguntas de opción múltiple. En cada una, elige la decisión que consideres más acorde con un liderazgo que inspira y cuida el bienestar de su equipo.</p>
+    <div class="row end"><button class="btn" id="start" type="button">Comenzar</button></div>
+  </section>
+</template>
+
+<script>
+{
+const Q=[
+ {ctx:"Varias personas del equipo de Estrategia y Soluciones dicen que no saben qué es lo más importante: todo llega marcado como urgente y cada semana cambian las instrucciones.",
+  q:"¿Cuál debería ser el primer paso de Catalina?",
+  o:[
+   {t:"Enviar un correo con la lista completa de tareas pendientes y pedir que se cumplan todas antes del viernes.",
+    f:"Una lista larga sin orden no aclara nada: confirma la sensación de que todo es urgente y aumenta la sobrecarga. El equipo necesita saber qué va primero y por qué."},
+   {t:"Reunir al equipo para escuchar cómo se siente, definir juntos las prioridades y revisar cómo está repartida la carga de trabajo.",
+    ok:true,
+    f:"¡Muy bien! Escuchar al equipo y construir las prioridades en conjunto recupera la claridad y la confianza. Además, revisar la carga permite detectar quién está desbordado. Así se combinan la comunicación, la empatía y el acompañamiento."},
+   {t:"Esperar a que la expansión se estabilice; cuando baje el ritmo, las prioridades se aclararán solas.",
+    f:"Postergar el problema lo agrava: mientras tanto siguen las incapacidades, los errores y las renuncias. Un liderazgo que inspira actúa a tiempo, no cuando el daño ya está hecho."},
+   {t:"Contratar más personas para que el equipo tenga más manos.",
+    f:"Sumar personas puede ayudar más adelante, pero no resuelve la falta de claridad. Si las prioridades siguen confusas, quienes lleguen también se sentirán perdidos y sobrecargados."}]},
+ {ctx:"Andrés, uno de los consultores del equipo, regresa al trabajo después de una incapacidad por ansiedad y fatiga.",
+  q:"¿Cómo debería Catalina acompañar su regreso?",
+  o:[
+   {t:"Ponerlo al día de inmediato con todo lo que quedó pendiente durante su ausencia.",
+    f:"Recibirlo con una montaña de pendientes puede devolverlo rápidamente al mismo estado que lo llevó a incapacitarse. El regreso necesita un ritmo cuidado, no una carga acumulada."},
+   {t:"No mencionar el tema para no incomodarlo y tratarlo como si nada hubiera pasado.",
+    f:"Evitar el tema puede parecer respetuoso, pero Andrés puede sentir que a nadie le importa lo que vivió. Un liderazgo empático abre el espacio para conversar, con respeto y sin invadir."},
+   {t:"Tener una conversación privada con él para preguntarle cómo está, acordar una carga gradual y programar encuentros de seguimiento.",
+    ok:true,
+    f:"¡Exacto! Una conversación privada muestra empatía y respeto, la carga gradual protege su salud y el seguimiento permite ajustar a tiempo. Así se ve el acompañamiento en la práctica."},
+   {t:"Pasarle sus proyectos a otra persona de forma definitiva para evitar que vuelva a enfermarse.",
+    f:"Aunque la intención sea protegerlo, decidir por él sin consultarle le quita autonomía y puede hacerlo sentir apartado. Además, traslada la sobrecarga a otra persona del equipo."}]},
+ {ctx:"Por un error de coordinación entre dos consultores, una entrega a un cliente internacional se retrasó. Catalina está agotada y su primera reacción es de enojo.",
+  q:"¿Qué debería hacer Catalina?",
+  o:[
+   {t:"Llamarles la atención en la reunión general para que todo el equipo aprenda la lección.",
+    f:"Corregir en público expone a las personas y genera miedo a equivocarse. Con miedo, la gente oculta los errores en lugar de aprender de ellos."},
+   {t:"Hacerse cargo ella misma de la coordinación de todas las entregas para que no vuelva a pasar.",
+    f:"Centralizar todo aumentaría su agotamiento y le quitaría autonomía al equipo. El problema de coordinación seguiría ahí, solo que ahora dependería de una sola persona."},
+   {t:"Dejar pasar el error para no sumar tensión a un equipo que ya está desgastado.",
+    f:"Cuidar no es callar. Si el error no se analiza, es muy probable que se repita. El equipo necesita orientación, no silencio."},
+   {t:"Tomarse un momento para calmarse, hablar en privado con los dos consultores, entender qué falló y acordar con ellos una mejora concreta.",
+    ok:true,
+    f:"¡Así es! Tomar distancia antes de reaccionar evita decisiones impulsivas, y la conversación privada convierte el error en aprendizaje. Esa es una retroalimentación constructiva: busca causas y soluciones, no culpables."}]},
+ {ctx:"Catalina reconoce que también está al límite: trabaja hasta tarde, casi no tiene tiempo para su equipo y se irrita con facilidad.",
+  q:"¿Qué decisión la ayudaría a recuperar el equilibrio y a liderar mejor?",
+  o:[
+   {t:"Trabajar más horas para estar disponible para todos y atender cada solicitud.",
+    f:"Más horas solo profundizan el agotamiento. Un líder exhausto pierde paciencia, claridad y capacidad de escuchar, justo lo que el equipo necesita de ella."},
+   {t:"Reconocer sus límites, delegar con claridad en personas del equipo, reservar espacios fijos para acompañarlos y pedir apoyo a la dirección de la empresa.",
+    ok:true,
+    f:"¡Muy bien! Un liderazgo que inspira empieza por cuidarse a sí mismo. Delegar con claridad fortalece al equipo, los espacios fijos garantizan el acompañamiento y pedir apoyo es una muestra de coherencia: los resultados no deben alcanzarse a costa de la salud de nadie, tampoco de la suya."},
+   {t:"Delegar todo y desconectarse del equipo hasta que pase la etapa de expansión.",
+    f:"Descansar es necesario, pero desaparecer deja al equipo sin orientación justo cuando más la necesita. Delegar no es abandonar: implica acompañar y hacer seguimiento."},
+   {t:"Aguantar en silencio; pedir ayuda podría verse como una señal de debilidad.",
+    f:"Reconocer los propios límites no es debilidad, es honestidad. Callar el agotamiento solo hace que crezca y termina afectando a todo el equipo."}]}
+];
+const L="ABCD";
+let st={screen:"case",i:0,pick:Array(Q.length).fill(null)};
+const view=document.getElementById("view");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const up=()=>window.scrollTo({top:0,behavior:"smooth"});
+
+function caseView(){view.innerHTML="";view.appendChild(document.getElementById("caso").content.cloneNode(true));document.getElementById("start").onclick=()=>{st.screen="q";st.i=0;render();up()}}
+
+function qView(){
+  const q=Q[st.i],p=st.pick[st.i],done=p!==null,pct=((st.i+(done?1:0))/Q.length)*100;
+  const opts=q.o.map((o,k)=>{let c="";if(done)c=k===p?(o.ok?"right":"wrong"):"dim";
+    return `<li><button class="opt ${c}" type="button" data-k="${k}" ${done?"disabled":""}><span class="n">${L[k]}</span><span>${esc(o.t)}</span></button></li>`}).join("");
+  let fb="";if(done){const o=q.o[p];fb=`<div class="fb ${o.ok?"right":"wrong"}"><strong>${o.ok?"Respuesta correcta":"Revisemos esta decisión"}</strong><p>${esc(o.f)}</p></div>`}
+  view.innerHTML=`<section class="panel">
+    <div class="prog"><span>Pregunta ${st.i+1} de ${Q.length}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>
+    <p class="ctx">${esc(q.ctx)}</p>
+    <p class="stmt">${esc(q.q)}</p>
+    <ul class="opts">${opts}</ul>
+    ${fb}
+    <div class="row between">
+      <button class="btn ghost" type="button" id="back">${st.i===0?"Volver al caso":"Anterior"}</button>
+      ${done?`<button class="btn" type="button" id="next">${st.i<Q.length-1?"Siguiente pregunta":"Ver mi resultado"}</button>`:""}
+    </div>
+  </section>`;
+  view.querySelectorAll(".opt:not(:disabled)").forEach(b=>b.onclick=()=>{st.pick[st.i]=+b.dataset.k;render();const f=view.querySelector(".fb");f&&f.scrollIntoView({behavior:"smooth",block:"nearest"})});
+  document.getElementById("back").onclick=()=>{if(st.i===0)st.screen="case";else st.i--;render();up()};
+  const n=document.getElementById("next");if(n)n.onclick=()=>{if(st.i<Q.length-1)st.i++;else st.screen="end";render();up()};
+}
+
+function endView(){
+  const ok=st.pick.filter((p,k)=>Q[k].o[p].ok).length;
+  const msg=ok===4?["Lideras con conciencia","Elegiste en todas las preguntas decisiones que cuidan a las personas sin perder de vista los resultados. Así se construye un liderazgo que inspira."]
+   :ok>=2?["Vas por buen camino","Varias de tus decisiones protegieron el bienestar del equipo. Revisa las preguntas en las que dudaste: en los detalles también se construye la confianza."]
+   :["Hay aspectos por fortalecer","Varias decisiones priorizaron la urgencia sobre las personas. Vuelve a intentarlo pensando en cómo se sentiría cada integrante del equipo, y también Catalina."];
+  view.innerHTML=`<section class="panel">
+    <span class="eyebrow">Tu resultado</span>
+    <div class="score"><div class="big ${ok===Q.length?"hi":ok>=2?"mid":"lo"}">${ok} de ${Q.length}</div><h2>${msg[0]}</h2></div>
+    <p>${msg[1]}</p>
+    <ul class="sum">${Q.map((q,k)=>{const r=q.o[st.pick[k]].ok;return `<li><span class="dot ${r?"right":"wrong"}"></span><span><b>Pregunta ${k+1}.</b> ${esc(q.q)} <span class="muted">${r?"Correcta":"Por revisar"}</span></span></li>`}).join("")}</ul>
+    <div class="rule"><h3>Para reflexionar</h3><p style="margin-top:6px">Más que un puesto, liderar es poner en práctica ciertas actitudes. ¿Quien lidera debe tener todas las respuestas? No exactamente. Su tarea es llegar a acuerdos claros, sostener conversaciones honestas y hacer una pausa a tiempo, para construir un equipo que confía y crece. El liderazgo que inspira alcanza las metas sin dejar a nadie en el camino, ni siquiera a quien timonea el barco.</p></div>
+    <div class="row between"><button class="btn ghost" type="button" id="case">Volver al caso</button>${ok===Q.length?"":`<button class="btn" type="button" id="again">Intentarlo de nuevo</button>`}</div>
+  </section>`;
+  const ag=document.getElementById("again");if(ag)ag.onclick=()=>{st={screen:"q",i:0,pick:Array(Q.length).fill(null)};render();up()};
+  document.getElementById("case").onclick=()=>{st={screen:"case",i:0,pick:Array(Q.length).fill(null)};render();up()};
+}
+
+function render(){if(st.screen==="case")caseView();else if(st.screen==="q")qView();else endView()}
+render();
+}
+</script>
+</body>
+</html>
