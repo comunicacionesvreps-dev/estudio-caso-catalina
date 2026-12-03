@@ -85,15 +85,6 @@ mark{background:none;color:var(--accent);font-weight:800}
   .conseq div{flex-direction:row;text-align:left;padding:10px 12px}
 }
 
-/* inicio */
-.splash{align-items:flex-start;padding:clamp(24px,5vw,44px)}
-.splash h2{font-size:1.6rem;max-width:22em}
-.splash p{max-width:62ch}
-.big-ic{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
-.big-ic svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round}
-.tip{display:flex;gap:12px;align-items:center;background:var(--surface-2);border-radius:10px;padding:12px 14px;font-size:.95rem}
-.splash .row{align-self:stretch}
-
 /* preguntas */
 .prog{display:flex;flex-direction:column;gap:8px}
 .prog .track{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}
@@ -129,6 +120,18 @@ details .inner{padding-top:8px;display:flex;flex-direction:column;gap:8px;font-s
 .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
 .dot.right{background:var(--ok)}.dot.wrong{background:var(--accent)}
 .rule{border-radius:10px;background:var(--surface-2);padding:12px 14px}
+/* inicio */
+.splash{align-items:flex-start;padding:clamp(24px,5vw,44px)}
+.splash h2{font-size:1.6rem;max-width:22em}
+.splash p{max-width:62ch}
+.big-ic{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.big-ic svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round}
+.tip{display:flex;gap:12px;align-items:center;background:var(--surface-2);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.splash .row{align-self:stretch}
+.cbar{align-self:stretch;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:count 10s linear forwards}
+@keyframes count{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.cbar{display:none}}
 @media (prefers-reduced-motion:no-preference){.panel{animation:in .25s ease-out}@keyframes in{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}}
 @media (prefers-reduced-motion:reduce){.prog .fill{transition:none}}
 </style>
@@ -147,8 +150,9 @@ details .inner{padding-top:8px;display:flex;flex-direction:column;gap:8px;font-s
     <span class="big-ic"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span>
     <span class="eyebrow">Actividad</span>
     <h2>Es tiempo de poner en práctica tus conocimientos</h2>
-    <p>Analiza el estudio de caso que te presentamos a continuación y luego responde cuatro preguntas de opción múltiple.</p>
-    <p class="tip"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span><b>Si estás desde el celular,</b> amplía la pantalla con el botón de pantalla completa para visualizar bien la actividad.</span></p>
+    <p>Analiza el estudio de caso que te presentamos a continuación.</p>
+    <p class="tip"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span><b>Si estás desde el celular,</b> amplía la pantalla para visualizar bien la actividad.</span></p>
+    <div class="cbar" aria-hidden="true"><i></i></div>
     <div class="row end"><button class="btn" id="go" type="button">Ver el caso</button></div>
   </section>
 </template>
@@ -332,7 +336,8 @@ function endView(){
   document.getElementById("case").onclick=()=>{st={screen:"case",i:0,pick:Array(Q.length).fill(null)};render();up()};
 }
 
-function introView(){view.innerHTML="";view.appendChild(document.getElementById("inicio").content.cloneNode(true));document.getElementById("go").onclick=()=>{st.screen="case";render();up()}}
+let introT=0;
+function introView(){view.innerHTML="";view.appendChild(document.getElementById("inicio").content.cloneNode(true));const go=()=>{clearTimeout(introT);if(st.screen!=="intro")return;st.screen="case";render();up()};document.getElementById("go").onclick=go;introT=setTimeout(go,10000)}
 
 function render(){if(st.screen==="intro")introView();else if(st.screen==="case")caseView();else if(st.screen==="q")qView();else endView()}
 render();
